@@ -1,8 +1,8 @@
-# Marmara'nın Nabzı
+# Marmara Sentinel
 
 **IBM x Kodluyoruz · Yeşil Teknoloji ve Sürdürülebilirlik Hackathonu · Konu 8: Deniz ve Okyanusların Korunması**
 
-Kıyıdaki kanalizasyon pompa istasyonları sağanak yağışta yetişemiyor ve ham atıksuyu denize taşırıyor. Marmara'nın Nabzı, istasyonda zaten bulunan pompanın ve seviye ölçerin verisini yapay zekâyla okuyor:
+Kıyıdaki kanalizasyon pompa istasyonları sağanak yağışta yetişemiyor ve ham atıksuyu denize taşırıyor. Marmara Sentinel, istasyonda zaten bulunan pompanın ve seviye ölçerin verisini yapay zekâyla okuyor:
 
 - **Ölçer:** Kuyunun dolma hızından istasyona gelen atıksuyu yeni sayaç takmadan hesaplar.
 - **Önler:** Hava tahmininde sağanak görünce kuyuyu önceden boşaltır; yağmur geldiğinde atıksu denize değil arıtmaya gider.
@@ -17,7 +17,7 @@ Kıyıdaki kanalizasyon pompa istasyonları sağanak yağışta yetişemiyor ve 
 
 Aynı sağanaklı gün iki kez oynatılır:
 
-| | NABIZ kapalı | NABIZ açık |
+| | Sentinel kapalı | Sentinel açık |
 |---|---|---|
 | Denize giden ham atıksu | 103 m³ | 0 m³ |
 | Taşma süresi | 47 dk | 0 dk |
@@ -44,7 +44,7 @@ Bu akış, öğrenilmiş "normal gün" eğrisiyle (sabah ve akşam zirvesi) kar�
 
 ## Belgeler
 
-- [`docs/Marmara_Nabzi_Proje_Sablonu.pdf`](docs/Marmara_Nabzi_Proje_Sablonu.pdf): hackathon proje şablonu
+- [`docs/Marmara_Sentinel_Proje_Sablonu.pdf`](docs/Marmara_Sentinel_Proje_Sablonu.pdf): hackathon proje şablonu
 
 ## Kaynaklar
 

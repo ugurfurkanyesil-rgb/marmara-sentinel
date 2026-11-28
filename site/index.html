@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marmara'nın Nabzı</title>
+<title>Marmara Sentinel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: ciddi ama umutlu; teknik terim yok, belediye ve halk diliyle
-   IDEA: kıyı şehrinin kesiti — kanalizasyon pompası denizin nabzını tutuyor
+   IDEA: kıyı şehrinin kesiti — kanalizasyon pompası denizi koruyan bekçi
    PICTURE: şehir, pompa istasyonu kuyusu, taşma borusu ve renk değiştiren deniz
    COLOUR and TYPE: Marmara laciverti-turkuaz, temiz deniz turkuazı, atıksu kahvesi; Manrope
    LAYOUT: üstte demo (kesit + grafik + rapor), altta problem, nasıl çalışır, plaj durumu, iş modeli */
@@ -65,13 +65,13 @@ footer{font-size:13px;color:var(--mute)}
 <body>
 
 <section class="band"><div class="in">
-  <h1>Marmara'nın Nabzı</h1>
-  <p class="lead">Müsilajın en büyük nedenlerinden biri, arıtılmadan denize giden atıksu. Kıyıdaki kanalizasyon pompa istasyonları sağanakta yetişemiyor ve taşıyor. Bu istasyonlarda pompa zaten var. NABIZ, pompanın ritmini yapay zekâyla okuyup taşmayı yağmurdan önce önlüyor ve kaçak deşarjları yakalıyor.</p>
+  <h1>Marmara Sentinel</h1>
+  <p class="lead">Müsilajın en büyük nedenlerinden biri, arıtılmadan denize giden atıksu. Kıyıdaki kanalizasyon pompa istasyonları sağanakta yetişemiyor ve taşıyor. Bu istasyonlarda pompa zaten var. Sentinel, pompanın ritmini yapay zekâyla okuyup taşmayı yağmurdan önce önlüyor ve kaçak deşarjları yakalıyor.</p>
 
   <div class="bar">
     <span class="small" style="margin-right:4px">Aynı sağanaklı gün:</span>
-    <button data-m="off" id="m-off">NABIZ kapalı (bugünkü durum)</button>
-    <button data-m="on" id="m-on" class="on">NABIZ açık</button>
+    <button data-m="off" id="m-off">Sentinel kapalı (bugünkü durum)</button>
+    <button data-m="on" id="m-on" class="on">Sentinel açık</button>
   </div>
 
   <div class="demo">
@@ -81,7 +81,7 @@ footer{font-size:13px;color:var(--mute)}
         <div><div class="small">Saat</div><div class="clock" id="clock">00:00</div></div>
         <button class="go" id="play">▶ Günü oynat</button>
       </div>
-      <div class="small" style="margin-top:10px">İstasyona gelen atıksu (m³/saat) · NABIZ'ın pompa ritminden hesapladığı</div>
+      <div class="small" style="margin-top:10px">İstasyona gelen atıksu (m³/saat) · Sentinel'in pompa ritminden hesapladığı</div>
       <div class="fig" id="fig"><svg id="ch"></svg></div>
       <ul class="log" id="log"></ul>
     </div>
@@ -117,14 +117,14 @@ footer{font-size:13px;color:var(--mute)}
   </div>
   <div class="card" id="beaches"></div>
   <div class="card">
-    <h3>NABIZ'ın belediyeye günlük raporu</h3>
+    <h3>Sentinel'in belediyeye günlük raporu</h3>
     <div class="report" id="report">Günü oynatınca rapor burada oluşur.</div>
   </div>
 </div></section>
 
 <section class="band"><div class="in grid3">
   <div class="card"><h3>Kimin için</h3>Kıyı belediyelerinin su ve kanalizasyon idareleri. İlk hedef Marmara kıyısındaki pompa istasyonları.</div>
-  <div class="card"><h3>Neden uygulanabilir</h3>Pompa ve seviye ölçer istasyonda zaten var. NABIZ bunların verisini okuyan bir yazılım; büyük altyapı yatırımı istemiyor <span class="pill">varsayım</span></div>
+  <div class="card"><h3>Neden uygulanabilir</h3>Pompa ve seviye ölçer istasyonda zaten var. Sentinel bunların verisini okuyan bir yazılım; büyük altyapı yatırımı istemiyor <span class="pill">varsayım</span></div>
   <div class="card"><h3>Dürüst not</h3>Tek başına müsilajı bitirmez; önemli bir kaynağı keser. Çok uzun ve büyük sağanakta kuyuyu boşaltmak taşmayı önlemez, azaltır. Gerçek bir istasyonda pilotla doğrulanacak.</div>
 </div></section>
 
@@ -134,7 +134,7 @@ footer{font-size:13px;color:var(--mute)}
     <li>Bianet, "Deniz salyasının nedeni kirlilik ve sıcaklık" (TMMOB Çevre Mühendisleri Odası raporu) — <a href="https://bianet.org/haber/deniz-salyasinin-nedeni-kirlilik-ve-sicaklik-244921">bianet.org</a></li>
     <li>Sözcü, "Müsilaj bitmedi, ekosistem sinyal veriyor" — <a href="https://www.sozcu.com.tr/musilaj-bitmedi-ekosistemin-sinyal-veriyor-wp7729395">sozcu.com.tr</a></li>
   </ol>
-  <p>Marmara'nın Nabzı · IBM x Kodluyoruz Yeşil Teknoloji ve Sürdürülebilirlik Hackathonu · Konu 8. Pompa ritminden akış hesaplama yöntemi ekibimizin önceki su projesinden uyarlandı. Demo simülasyondur.</p>
+  <p>Marmara Sentinel · IBM x Kodluyoruz Yeşil Teknoloji ve Sürdürülebilirlik Hackathonu · Konu 8. Pompa ritminden akış hesaplama yöntemi ekibimizin önceki su projesinden uyarlandı. Demo simülasyondur.</p>
 </div></footer>
 
 <script>
@@ -205,9 +205,9 @@ const scr=document.querySelector('#seaclip rect');scr.setAttribute('x',345);scr.
 const plume=el('ellipse',{cx:372,cy:308,rx:10,ry:6,fill:'#8a5a2b',opacity:0,'clip-path':'url(#seaclip)'});
 const wave=el('path',{d:'M345 290 q 10 -5 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 15 0',fill:'none',stroke:'#7fd6e3','stroke-width':2});
 tx(560,370,'DENİZ',{'text-anchor':'end','letter-spacing':2});
-/* NABIZ box */
+/* Sentinel box */
 el('rect',{x:420,y:220,width:90,height:44,rx:8,fill:'#0a2a3a',stroke:'#22b8c9','stroke-width':1.5});
-const nb=tx(465,240,'NABIZ',{'text-anchor':'middle','font-weight':800,fill:'#fff','font-size':13});
+const nb=tx(465,240,'SENTINEL',{'text-anchor':'middle','font-weight':800,fill:'#fff','font-size':13});
 const nbs=tx(465,256,'',{'text-anchor':'middle','font-size':10});
 const dl=el('path',{d:'M298 260 Q 360 250 420 242',fill:'none',stroke:'#22b8c9','stroke-dasharray':'3 4'});
 const beachFlag=el('g',{});el('line',{x1:470,y1:190,x2:470,y2:160,stroke:'#cfe6ee','stroke-width':2},beachFlag);
@@ -253,12 +253,12 @@ function frame(){const s=S[mode],idx=Math.floor(prog*(N-1)),d=s.out[idx],h=d.h;
 function result(){const s=S[mode],r=document.getElementById('res'),m3=Math.round(s.ovf),off=Math.round(S.off.ovf);
   const dur=s.ovStart===null?0:Math.round((s.ovEnd-s.ovStart)*60);
   if(mode==='off'){r.className='card res show bad';
-    r.innerHTML=`<h3>Bugünkü durum: istasyon taştı</h3><div class="kpis"><div class="kpi"><b>${m3} m³</b><span>denize giden ham atıksu</span></div><div class="kpi"><b>${dur} dk</b><span>taşma süresi</span></div><div class="kpi"><b>Fark edilmedi</b><span>gece kaçak deşarj</span></div><div class="kpi"><b>Kapalı olmalı</b><span>yakındaki plaj</span></div></div><p class="small" style="margin:10px 0 0">Şimdi "NABIZ açık"a basıp aynı günü tekrar oynatın.</p>`}
+    r.innerHTML=`<h3>Bugünkü durum: istasyon taştı</h3><div class="kpis"><div class="kpi"><b>${m3} m³</b><span>denize giden ham atıksu</span></div><div class="kpi"><b>${dur} dk</b><span>taşma süresi</span></div><div class="kpi"><b>Fark edilmedi</b><span>gece kaçak deşarj</span></div><div class="kpi"><b>Kapalı olmalı</b><span>yakındaki plaj</span></div></div><p class="small" style="margin:10px 0 0">Şimdi "Sentinel açık"a basıp aynı günü tekrar oynatın.</p>`}
   else{r.className='card res show good';
-    r.innerHTML=`<h3>NABIZ açık: aynı sağanak, temiz deniz</h3><div class="kpis"><div class="kpi"><b>${m3} m³</b><span>denize giden ham atıksu (önceden ${off} m³)</span></div><div class="kpi"><b>${A.pulses} darbe</b><span>kaçak deşarj tespit edildi</span></div><div class="kpi"><b>~${A.inf} m³/sa</b><span>borulara sızan yeraltı suyu</span></div><div class="kpi"><b>Açık</b><span>yakındaki plaj</span></div></div>`}
+    r.innerHTML=`<h3>Sentinel açık: aynı sağanak, temiz deniz</h3><div class="kpis"><div class="kpi"><b>${m3} m³</b><span>denize giden ham atıksu (önceden ${off} m³)</span></div><div class="kpi"><b>${A.pulses} darbe</b><span>kaçak deşarj tespit edildi</span></div><div class="kpi"><b>~${A.inf} m³/sa</b><span>borulara sızan yeraltı suyu</span></div><div class="kpi"><b>Açık</b><span>yakındaki plaj</span></div></div>`}
   report();beaches()}
 function report(){const s=S[mode];
-  document.getElementById('report').textContent=mode==='off'?'NABIZ kapalı: rapor yok. Taşma ve kaçak deşarj kayda geçmedi.':
+  document.getElementById('report').textContent=mode==='off'?'Sentinel kapalı: rapor yok. Taşma ve kaçak deşarj kayda geçmedi.':
   `Kuzey Kıyı Pompa İstasyonu · günlük özet\n\n• Sağanak öncesi kuyu boşaltıldı; taşma ${s.ovStart===null?'olmadı':'oldu ('+Math.round(s.ovf)+' m³)'}.\n• 02:00–03:30 arasında ${A.pulses} kısa ve düzenli deşarj darbesi. Öneri: bu hattaki sanayi bağlantılarını denetleyin.\n• Gece boyunca yaklaşık ${A.inf} m³/saat yeraltı suyu sızıntısı. Öneri: hattı kamerayla taratın; bu su pompanın boşuna çalışmasına ve arıtmanın yüklenmesine yol açıyor.`}
 function beaches(){const bad=S[mode].ovf>0;
   document.getElementById('beaches').innerHTML=[['Kuzey Kıyı plajı',bad],['Liman yanı',bad],['Uzak koy',false]].map(([n,b])=>`<div class="beach" style="margin:6px 0"><i style="background:${b?'#e74c3c':'#2ecc71'}"></i><div><b>${n}</b><div class="small">${b?'Bugün denize girmeyin: atıksu taşması':'Denize girilebilir'}</div></div></div>`).join('')}
