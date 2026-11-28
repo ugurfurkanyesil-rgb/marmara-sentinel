@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marmara'nın Nabzı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ciddi ama umutlu; teknik terim yok, belediye ve halk diliyle
+   IDEA: kıyı şehrinin kesiti — kanalizasyon pompası denizin nabzını tutuyor
+   PICTURE: şehir, pompa istasyonu kuyusu, taşma borusu ve renk değiştiren deniz
+   COLOUR and TYPE: Marmara laciverti-turkuaz, temiz deniz turkuazı, atıksu kahvesi; Manrope
+   LAYOUT: üstte demo (kesit + grafik + rapor), altta problem, nasıl çalışır, plaj durumu, iş modeli */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f4f8f9,#08151c);--card:light-dark(#fff,#0f2430);--ink:light-dark(#0c2230,#e4eff3);
+ --mute:light-dark(#587080,#9db4bf);--line:light-dark(#d9e5ea,#1f3a48);--sea:light-dark(#0e6f86,#4cc3d9);
+ --clean:#22b8c9;--dirty:#8a5a2b;--warn:light-dark(#b8432a,#ff7a5c);--deep:#0a2a3a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 8px;text-wrap:balance;font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 14px;text-wrap:balance}
+h3{margin:0 0 6px;font-size:17px}
+.lead{font-size:18px;color:var(--mute);max-width:64ch;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.demo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:880px){.demo{grid-template-columns:minmax(0,1fr)}}
+.scene{background:var(--deep);border-radius:14px;padding:8px}
+.scene svg{width:100%;height:auto;display:block}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+button{font:600 15px Manrope,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.on{background:var(--sea);border-color:var(--sea);color:#fff}
+button.go{background:var(--warn);border-color:var(--warn);color:#fff}
+button:focus-visible{outline:3px solid var(--clean);outline-offset:2px}
+.clock{font-weight:800;font-size:22px;font-variant-numeric:tabular-nums}
+.small{font-size:13px;color:var(--mute)}
+.fig{position:relative;height:200px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.log{list-style:none;padding:0;margin:10px 0 0;font-size:14px;display:grid;gap:6px;max-height:190px;overflow:auto}
+.log li{padding:6px 10px;border-radius:8px;background:light-dark(#eef5f7,#132e3b)}
+.log li b{font-variant-numeric:tabular-nums;margin-right:6px}
+.log li.w{background:light-dark(#fbe9e4,#3a1d17)}
+.log li.ai{background:light-dark(#e3f4f7,#103844)}
+.res{margin-top:14px;display:none}.res.show{display:block;animation:up .5s ease}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.res.show{animation:none}}
+.bad{border-left:6px solid var(--warn)}.good{border-left:6px solid var(--clean)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:10px}
+.kpi b{display:block;font-size:clamp(22px,3vw,28px);font-weight:800;white-space:nowrap}
+.kpi span{font-size:13px;color:var(--mute)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.steps{counter-reset:s}
+.steps .card::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sea);color:#fff;font-weight:800;margin-bottom:10px}
+.stat b{display:block;font-size:clamp(28px,4vw,40px);font-weight:800;color:var(--warn);white-space:nowrap}
+.beach{display:flex;gap:12px;align-items:center}
+.beach i{flex:none;width:18px;height:18px;border-radius:50%}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:12px;background:light-dark(#e9f0f3,#17323f);color:var(--mute)}
+.report{white-space:pre-line;font-size:15px;background:light-dark(#f4f9fa,#0b1e28);border-radius:10px;padding:14px;margin-top:10px}
+a{color:var(--sea)}
+ol.src{font-size:13px;color:var(--mute);padding-left:20px}
+footer{font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+
+<section class="band"><div class="in">
+  <h1>Marmara'nın Nabzı</h1>
+  <p class="lead">Müsilajın en büyük nedenlerinden biri, arıtılmadan denize giden atıksu. Kıyıdaki kanalizasyon pompa istasyonları sağanakta yetişemiyor ve taşıyor. Bu istasyonlarda pompa zaten var. NABIZ, pompanın ritmini yapay zekâyla okuyup taşmayı yağmurdan önce önlüyor ve kaçak deşarjları yakalıyor.</p>
+
+  <div class="bar">
+    <span class="small" style="margin-right:4px">Aynı sağanaklı gün:</span>
+    <button data-m="off" id="m-off">NABIZ kapalı (bugünkü durum)</button>
+    <button data-m="on" id="m-on" class="on">NABIZ açık</button>
+  </div>
+
+  <div class="demo">
+    <div class="scene"><svg id="sc" viewBox="0 0 580 380" role="img" aria-label="Kıyı şehri, pompa istasyonu ve deniz kesiti"></svg></div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div><div class="small">Saat</div><div class="clock" id="clock">00:00</div></div>
+        <button class="go" id="play">▶ Günü oynat</button>
+      </div>
+      <div class="small" style="margin-top:10px">İstasyona gelen atıksu (m³/saat) · NABIZ'ın pompa ritminden hesapladığı</div>
+      <div class="fig" id="fig"><svg id="ch"></svg></div>
+      <ul class="log" id="log"></ul>
+    </div>
+  </div>
+  <div class="card res" id="res"></div>
+  <p class="small" style="margin-top:10px">Tarayıcıda çalışan simülasyon: 200 m³ kuyu, 300 m³/saat pompa, öğleden sonra sağanak, gece kaçak deşarj. Gerçek istasyon ölçümü değil.</p>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="in">
+  <h2>Müsilaj bitmedi, çünkü nedeni bitmedi</h2>
+  <div class="grid3">
+    <div class="stat"><b>%50</b>Türk Deniz Araştırmaları Vakfı Başkanı'na göre Marmara'ya verilen suyun yarısı arıtılmamış <sup>[1]</sup>.</div>
+    <div class="stat"><b>2 neden</b>Çevre Mühendisleri Odası raporu: arıtma eksikliğinden gelen organik kirlilik ve ısınan deniz <sup>[2]</sup>.</div>
+    <div class="stat"><b>Bir sonuç</b>Prof. Dr. Mustafa Sarı: müsilaj bir sonuç; kirlilik yükü azalmadıkça her an geri gelebilir <sup>[3]</sup>.</div>
+  </div>
+  <p class="lead" style="margin-top:18px">Denizin ısınmasını yarın durduramayız. Ama kirliliği kaynağında, kıyıdaki pompa istasyonunda durdurabiliriz.</p>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Nasıl çalışıyor?</h2>
+  <div class="grid3 steps">
+    <div class="card"><h3>Pompayı dinler</h3>İstasyonda zaten bulunan seviye ölçeri ve pompanın çalışıp durma zamanlarını okur. Kuyu ne hızla doluyorsa gelen atıksu o kadardır; yeni sayaç gerekmez.</div>
+    <div class="card"><h3>Normali öğrenir, farkı yakalar</h3>Şehrin her günkü atıksu ritmini öğrenir (sabah ve akşam zirvesi). Fazlasını ayırır: yağmur suyu mu, borulardan sızan yeraltı suyu mu, gece gizlice bırakılan sanayi atığı mı?</div>
+    <div class="card"><h3>Yağmurdan önce davranır</h3>Hava tahmininde sağanak görünce kuyuyu önceden boşaltır. Yağmur geldiğinde kuyuda yer olur, ham atıksu denize değil arıtmaya gider.</div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="in grid3" style="align-items:start">
+  <div>
+    <h2>Halk için: bugün denize girilir mi?</h2>
+    <p class="lead">Taşma olduğunda yakındaki plajlar otomatik işaretlenir. Belediye ve halk aynı haritayı görür.</p>
+    <span class="pill">demo gününe göre</span>
+  </div>
+  <div class="card" id="beaches"></div>
+  <div class="card">
+    <h3>NABIZ'ın belediyeye günlük raporu</h3>
+    <div class="report" id="report">Günü oynatınca rapor burada oluşur.</div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in grid3">
+  <div class="card"><h3>Kimin için</h3>Kıyı belediyelerinin su ve kanalizasyon idareleri. İlk hedef Marmara kıyısındaki pompa istasyonları.</div>
+  <div class="card"><h3>Neden uygulanabilir</h3>Pompa ve seviye ölçer istasyonda zaten var. NABIZ bunların verisini okuyan bir yazılım; büyük altyapı yatırımı istemiyor <span class="pill">varsayım</span></div>
+  <div class="card"><h3>Dürüst not</h3>Tek başına müsilajı bitirmez; önemli bir kaynağı keser. Çok uzun ve büyük sağanakta kuyuyu boşaltmak taşmayı önlemez, azaltır. Gerçek bir istasyonda pilotla doğrulanacak.</div>
+</div></section>
+
+<footer class="band"><div class="in">
+  <ol class="src">
+    <li>Ensonhaber / AA, "Marmara Denizi'nde müsilajın en büyük nedenlerinden biri arıtılmamış sular" — <a href="https://www.ensonhaber.com/marmara-denizinde-musilajin-en-buyuk-nedenlerinden-biri-aritilmamis-sular-h1531458">ensonhaber.com</a></li>
+    <li>Bianet, "Deniz salyasının nedeni kirlilik ve sıcaklık" (TMMOB Çevre Mühendisleri Odası raporu) — <a href="https://bianet.org/haber/deniz-salyasinin-nedeni-kirlilik-ve-sicaklik-244921">bianet.org</a></li>
+    <li>Sözcü, "Müsilaj bitmedi, ekosistem sinyal veriyor" — <a href="https://www.sozcu.com.tr/musilaj-bitmedi-ekosistemin-sinyal-veriyor-wp7729395">sozcu.com.tr</a></li>
+  </ol>
+  <p>Marmara'nın Nabzı · IBM x Kodluyoruz Yeşil Teknoloji ve Sürdürülebilirlik Hackathonu · Konu 8. Pompa ritminden akış hesaplama yöntemi ekibimizin önceki su projesinden uyarlandı. Demo simülasyondur.</p>
+</div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg',V=200,QP=300,DT=60,N=1440;
+const bump=(h,c,w)=>Math.exp(-(((h-c)/w)**2));
+const base=h=>55+95*bump(h,8.5,2)+85*bump(h,20.5,2.3)+40*bump(h,13.5,3);
+const RAIN0=14.75,RAIN1=17.25,FORE=12.5;
+const rain=h=>h>=RAIN0&&h<=RAIN1?400*Math.sin(Math.PI*(h-RAIN0)/(RAIN1-RAIN0))**1.3:0;
+const illegal=h=>h>=2&&h<3.6&&((h-2)*60%20)<9?130:0;
+const INF=15;
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function sim(nabiz){const r=rng(3);let vol=0.45*V,on=false,ovf=0;const out=[];let ovStart=null,ovEnd=null;
+  for(let i=0;i<N;i++){const h=i/60;
+    const qin=base(h)*(1+0.06*(r()-.5))+INF+rain(h)+illegal(h);
+    const pre=nabiz&&h>=FORE&&h<=RAIN1;
+    const hi=pre?0.06:0.6,lo=pre?0.03:0.2;
+    if(!on&&vol>=hi*V)on=true; if(on&&vol<=lo*V)on=false;
+    const v0=vol;vol+= (qin-(on?QP:0))*DT/3600; if(vol<0)vol=0;
+    let o=0;if(vol>V){o=vol-V;vol=V;ovf+=o;if(ovStart===null)ovStart=h;ovEnd=h}
+    const est=(vol-v0+(on?QP:0)*DT/3600+o)*3600/DT;
+    out.push({h,qin,vol,on,o,est})}
+  for(let i=0;i<N;i++){let s=0,c=0;for(let j=Math.max(0,i-7);j<=Math.min(N-1,i+7);j++){s+=out[j].est;c++}out[i].sm=s/c}
+  return{out,ovf,ovStart,ovEnd}}
+function analyse(s){const o=s.out;
+  const night=o.filter(d=>d.h>=0.5&&d.h<1.8||d.h>=4&&d.h<5.5),res=night.reduce((a,d)=>a+(d.sm-base(d.h)),0)/night.length;
+  let pulses=0,prev=false;for(const d of o){const hit=d.h<6&&d.sm-base(d.h)>60;if(hit&&!prev)pulses++;prev=hit}
+  return{inf:Math.round(res),pulses}}
+const S={off:sim(false),on:sim(true)};const A=analyse(S.on);
+
+/* scene */
+const sc=document.getElementById('sc');
+const el=(n,a,p=sc)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const tx=(x,y,t,a={})=>{const e=el('text',Object.assign({x,y,fill:'#cfe6ee','font-size':11},a));e.textContent=t;return e};
+el('rect',{x:0,y:0,width:580,height:380,rx:12,fill:'#0a2a3a'});
+const sky=el('rect',{x:0,y:0,width:580,height:170,rx:12,fill:'#0f3a50'});
+const clouds=el('g',{opacity:0});
+for(const [x,y,r] of [[120,40,22],[150,32,26],[182,42,20],[330,36,24],[362,28,28],[396,40,20]])el('circle',{cx:x,cy:y,r,fill:'#5b7380'},clouds);
+const rainG=el('g',{opacity:0});
+for(let i=0;i<34;i++){const x=90+i*10,y=60+(i*37)%60;el('line',{x1:x,y1:y,x2:x-6,y2:y+16,stroke:'#9fd0e0','stroke-width':1.5},rainG)}
+/* city */
+for(const [x,w,hh] of [[20,40,70],[64,30,95],[98,46,60],[148,34,110],[186,40,75],[230,30,55]]){el('rect',{x,y:170-hh,width:w,height:hh,fill:'#16445a'});
+  for(let yy=170-hh+10;yy<162;yy+=16)for(let xx=x+6;xx<x+w-6;xx+=12)el('rect',{x:xx,y:yy,width:5,height:7,fill:'#f2c46d',opacity:.5})}
+tx(30,186,'ŞEHİR',{'letter-spacing':2});
+/* ground */
+el('rect',{x:0,y:170,width:330,height:210,fill:'#12303f'});
+/* sewer */
+el('path',{d:'M40 200 H 200 L 230 250',fill:'none',stroke:'#7d6a4f','stroke-width':6});
+tx(60,216,'kanalizasyon');
+/* well */
+el('rect',{x:228,y:230,width:70,height:120,rx:4,fill:'#0b2230',stroke:'#cfe6ee','stroke-width':2});
+const wellW=el('rect',{x:230,y:300,width:66,height:48,fill:'#8a6a3d'});
+const pct=tx(263,248,'',{'text-anchor':'middle','font-weight':800,fill:'#fff','font-size':12});
+tx(263,366,'Pompa istasyonu kuyusu',{'text-anchor':'middle'});
+/* pump + line to treatment */
+el('circle',{cx:263,cy:200,r:12,fill:'#16445a',stroke:'#cfe6ee','stroke-width':2});
+const led=el('circle',{cx:274,cy:190,r:4,fill:'#3d5866'});
+el('path',{d:'M263 230 V 212 M 263 188 V 182 H 560',fill:'none',stroke:'#7d6a4f','stroke-width':5});
+el('rect',{x:500,y:150,width:66,height:30,rx:5,fill:'#16445a',stroke:'#cfe6ee'});
+tx(533,169,'ARITMA',{'text-anchor':'middle','font-weight':700,'letter-spacing':1});
+/* overflow pipe to sea */
+el('path',{d:'M298 245 H 360 V 300',fill:'none',stroke:'#7d6a4f','stroke-width':5,'stroke-dasharray':'2 0'});
+tx(304,272,'taşma borusu');
+/* sea */
+el('rect',{x:345,y:290,width:235,height:90,fill:'#0e5f72'});
+el('clipPath',{id:'seaclip'});document.getElementById('seaclip').appendChild(Object.assign(document.createElementNS(NS,'rect'),{}));
+const scr=document.querySelector('#seaclip rect');scr.setAttribute('x',345);scr.setAttribute('y',290);scr.setAttribute('width',235);scr.setAttribute('height',90);
+const plume=el('ellipse',{cx:372,cy:308,rx:10,ry:6,fill:'#8a5a2b',opacity:0,'clip-path':'url(#seaclip)'});
+const wave=el('path',{d:'M345 290 q 10 -5 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 15 0',fill:'none',stroke:'#7fd6e3','stroke-width':2});
+tx(560,370,'DENİZ',{'text-anchor':'end','letter-spacing':2});
+/* NABIZ box */
+el('rect',{x:420,y:220,width:90,height:44,rx:8,fill:'#0a2a3a',stroke:'#22b8c9','stroke-width':1.5});
+const nb=tx(465,240,'NABIZ',{'text-anchor':'middle','font-weight':800,fill:'#fff','font-size':13});
+const nbs=tx(465,256,'',{'text-anchor':'middle','font-size':10});
+const dl=el('path',{d:'M298 260 Q 360 250 420 242',fill:'none',stroke:'#22b8c9','stroke-dasharray':'3 4'});
+const beachFlag=el('g',{});el('line',{x1:470,y1:190,x2:470,y2:160,stroke:'#cfe6ee','stroke-width':2},beachFlag);
+const flag=el('path',{d:'M470 160 L 492 166 L 470 172 Z',fill:'#2ecc71'},beachFlag);
+tx(470,204,'plaj',{'text-anchor':'middle'});
+
+/* chart */
+const ch=document.getElementById('ch'),fig=document.getElementById('fig');
+let mode='on',prog=1,raf=null;
+const hhmm=h=>{const m=Math.floor(h*60);return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+function draw(){const W=fig.clientWidth,H=fig.clientHeight,s=S[mode],idx=Math.floor(prog*(N-1));
+  const X=h=>34+(W-42)*h/24,Y=q=>H-22-(H-36)*Math.min(q,520)/520;
+  let g=`<rect x="${X(RAIN0)}" y="8" width="${X(RAIN1)-X(RAIN0)}" height="${H-30}" fill="var(--clean)" opacity=".12"/>`;
+  g+=`<line x1="34" x2="${W-8}" y1="${Y(QP)}" y2="${Y(QP)}" stroke="var(--warn)" stroke-dasharray="5 4"/><text x="${W-8}" y="${Y(QP)-4}" font-size="11" fill="var(--warn)" text-anchor="end">pompa kapasitesi</text>`;
+  for(const q of [0,200,400])g+=`<text x="28" y="${Y(q)+4}" font-size="10" fill="var(--mute)" text-anchor="end">${q}</text>`;
+  for(const h of [0,6,12,18,24])g+=`<text x="${X(h)}" y="${H-6}" font-size="11" fill="var(--mute)" text-anchor="${h==0?'start':h==24?'end':'middle'}">${h==24?'24':String(h).padStart(2,'0')}:00</text>`;
+  let pb='',pe='';for(let i=0;i<N;i+=6){pb+=X(s.out[i].h).toFixed(1)+','+Y(base(s.out[i].h)).toFixed(1)+' ';if(i<=idx)pe+=X(s.out[i].h).toFixed(1)+','+Y(Math.max(0,s.out[i].sm)).toFixed(1)+' '}
+  g+=`<polyline points="${pb}" fill="none" stroke="var(--mute)" stroke-dasharray="3 3"/>`;
+  g+=`<polyline points="${pe}" fill="none" stroke="var(--sea)" stroke-width="2"/>`;
+  if(W>460)g+=`<text x="40" y="18" font-size="11" fill="var(--mute)">— gelen atıksu   ┄ normal gün (öğrenilen)   ▭ sağanak</text>`;
+  ch.innerHTML=g}
+new ResizeObserver(draw).observe(fig);
+
+function events(m){const s=S[m],ev=[];
+  if(m==='on'){ev.push([1.9,'ai','Gece gelen akış normalin üstünde: yaklaşık '+A.inf+' m³/saat sürekli fazla. Borulara yeraltı suyu sızıyor.']);
+    ev.push([3.6,'w',A.pulses+' düzenli ve kısa akış darbesi (02:00–03:30). Yağmur yok, normal kullanım değil: kaçak sanayi deşarjı şüphesi.']);
+    ev.push([FORE,'ai','Hava tahmini: 15:00 civarı kuvvetli sağanak. Karar: kuyuyu şimdiden boşalt.'])}
+  ev.push([RAIN0,'','Sağanak başladı.']);
+  if(s.ovStart!==null)ev.push([s.ovStart,'w','Kuyu doldu: ham atıksu taşma borusundan denize akıyor.']);
+  if(m==='on'&&s.ovStart===null)ev.push([RAIN1,'ai','Sağanak geçti, taşma olmadı. Kuyu normal çalışmaya döndü.']);
+  return ev.sort((a,b)=>a[0]-b[0])}
+function frame(){const s=S[mode],idx=Math.floor(prog*(N-1)),d=s.out[idx],h=d.h;
+  document.getElementById('clock').textContent=hhmm(h);
+  const f=d.vol/V;wellW.setAttribute('y',348-116*f);wellW.setAttribute('height',116*f);pct.textContent='%'+Math.round(f*100);
+  led.setAttribute('fill',d.on?'#22b8c9':'#3d5866');
+  const rn=rain(h)>5;clouds.setAttribute('opacity',rn?1:0);rainG.setAttribute('opacity',rn?.9:0);sky.setAttribute('fill',rn?'#1d3440':'#0f3a50');
+  let cum=0;for(let i=0;i<=idx;i++)cum+=s.out[i].o;
+  const k=Math.min(1,cum/60);plume.setAttribute('rx',10+150*k);plume.setAttribute('ry',6+30*k);plume.setAttribute('cx',372+70*k);plume.setAttribute('opacity',cum>0?.85:0);
+  flag.setAttribute('fill',cum>0?'#e74c3c':'#2ecc71');
+  const on=mode==='on';nb.setAttribute('opacity',on?1:.35);dl.setAttribute('opacity',on?1:.15);nbs.textContent=on?(h>=FORE&&h<=RAIN1?'yağmura hazırlık':'dinliyor'):'kapalı';
+  document.getElementById('log').innerHTML=events(mode).filter(e=>e[0]<=h).map(e=>`<li class="${e[1]}"><b>${hhmm(e[0])}</b>${e[2]}</li>`).join('');
+  draw()}
+function result(){const s=S[mode],r=document.getElementById('res'),m3=Math.round(s.ovf),off=Math.round(S.off.ovf);
+  const dur=s.ovStart===null?0:Math.round((s.ovEnd-s.ovStart)*60);
+  if(mode==='off'){r.className='card res show bad';
+    r.innerHTML=`<h3>Bugünkü durum: istasyon taştı</h3><div class="kpis"><div class="kpi"><b>${m3} m³</b><span>denize giden ham atıksu</span></div><div class="kpi"><b>${dur} dk</b><span>taşma süresi</span></div><div class="kpi"><b>Fark edilmedi</b><span>gece kaçak deşarj</span></div><div class="kpi"><b>Kapalı olmalı</b><span>yakındaki plaj</span></div></div><p class="small" style="margin:10px 0 0">Şimdi "NABIZ açık"a basıp aynı günü tekrar oynatın.</p>`}
+  else{r.className='card res show good';
+    r.innerHTML=`<h3>NABIZ açık: aynı sağanak, temiz deniz</h3><div class="kpis"><div class="kpi"><b>${m3} m³</b><span>denize giden ham atıksu (önceden ${off} m³)</span></div><div class="kpi"><b>${A.pulses} darbe</b><span>kaçak deşarj tespit edildi</span></div><div class="kpi"><b>~${A.inf} m³/sa</b><span>borulara sızan yeraltı suyu</span></div><div class="kpi"><b>Açık</b><span>yakındaki plaj</span></div></div>`}
+  report();beaches()}
+function report(){const s=S[mode];
+  document.getElementById('report').textContent=mode==='off'?'NABIZ kapalı: rapor yok. Taşma ve kaçak deşarj kayda geçmedi.':
+  `Kuzey Kıyı Pompa İstasyonu · günlük özet\n\n• Sağanak öncesi kuyu boşaltıldı; taşma ${s.ovStart===null?'olmadı':'oldu ('+Math.round(s.ovf)+' m³)'}.\n• 02:00–03:30 arasında ${A.pulses} kısa ve düzenli deşarj darbesi. Öneri: bu hattaki sanayi bağlantılarını denetleyin.\n• Gece boyunca yaklaşık ${A.inf} m³/saat yeraltı suyu sızıntısı. Öneri: hattı kamerayla taratın; bu su pompanın boşuna çalışmasına ve arıtmanın yüklenmesine yol açıyor.`}
+function beaches(){const bad=S[mode].ovf>0;
+  document.getElementById('beaches').innerHTML=[['Kuzey Kıyı plajı',bad],['Liman yanı',bad],['Uzak koy',false]].map(([n,b])=>`<div class="beach" style="margin:6px 0"><i style="background:${b?'#e74c3c':'#2ecc71'}"></i><div><b>${n}</b><div class="small">${b?'Bugün denize girmeyin: atıksu taşması':'Denize girilebilir'}</div></div></div>`).join('')}
+function play(){cancelAnimationFrame(raf);document.getElementById('res').className='card res';const t0=performance.now(),D=14000;
+  const st=n=>{prog=Math.min(1,(n-t0)/D);frame();if(prog<1)raf=requestAnimationFrame(st);else result()};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){prog=1;frame();result()}else raf=requestAnimationFrame(st)}
+document.getElementById('play').addEventListener('click',play);
+for(const b of document.querySelectorAll('[data-m]'))b.addEventListener('click',()=>{mode=b.dataset.m;
+  document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));play()});
+frame();result();
+window.__S=S;window.__A=A;
+}
+</script>
+</body>
+</html>
