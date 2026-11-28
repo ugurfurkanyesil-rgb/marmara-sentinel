@@ -12,7 +12,6 @@
   <img alt="Konu 8: Deniz kirliliği" src="https://img.shields.io/badge/konu%208-deniz%20kirlili%C4%9Fi-22b8c9">
   <img alt="Durum: fikir ve simülasyon" src="https://img.shields.io/badge/durum-fikir%20%2B%20sim%C3%BClasyon-fb8c4c">
   <a href="https://github.com/ugurfurkanyesil-rgb/marmara-sentinel/actions/workflows/pages.yml"><img alt="Pages" src="https://github.com/ugurfurkanyesil-rgb/marmara-sentinel/actions/workflows/pages.yml/badge.svg"></a>
-  <a href="LICENSE"><img alt="Lisans: MIT" src="https://img.shields.io/badge/lisans-MIT-5a6b7a"></a>
 </p>
 
 Marmara'da müsilajın en büyük nedenlerinden biri arıtılmadan denize giden atıksu. Kıyıdaki kanalizasyon pompa istasyonları sağanakta yetişemiyor ve ham atıksuyu denize taşırıyor. **Marmara Sentinel**, istasyonda zaten bulunan pompanın ve seviye ölçerin verisini yapay zekâyla okuyarak taşmayı yağmurdan önce azaltır, kaçak deşarjları ve boru sızıntılarını bulur.
@@ -122,7 +121,3 @@ marmara-sentinel/
 - [Fraunhofer FOKUS: OPTIMA, akıllı pompa istasyonu](https://www.fokus.fraunhofer.de/en/sqc/projects/optima.html)
 - [Grundfos: Rheinfelden dinamik kanalizasyon kontrolü](https://www.grundfos.com/us/about-us/cases/dynamic-sewer-control-minimising-overflows-in-rheinfelden-switzerland)
 - [US5597960A: Pump station flowmeter](https://patents.google.com/patent/US5597960)
-
-## Lisans
-
-[MIT](LICENSE)
