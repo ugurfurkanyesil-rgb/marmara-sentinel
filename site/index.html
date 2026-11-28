@@ -134,7 +134,7 @@ footer{font-size:13px;color:var(--mute)}
     <li>Bianet, "Deniz salyasının nedeni kirlilik ve sıcaklık" (TMMOB Çevre Mühendisleri Odası raporu) — <a href="https://bianet.org/haber/deniz-salyasinin-nedeni-kirlilik-ve-sicaklik-244921">bianet.org</a></li>
     <li>Sözcü, "Müsilaj bitmedi, ekosistem sinyal veriyor" — <a href="https://www.sozcu.com.tr/musilaj-bitmedi-ekosistemin-sinyal-veriyor-wp7729395">sozcu.com.tr</a></li>
   </ol>
-  <p>Marmara Sentinel · IBM x Kodluyoruz Yeşil Teknoloji ve Sürdürülebilirlik Hackathonu · Konu 8. Pompa ritminden akış hesaplama yöntemi ekibimizin önceki su projesinden uyarlandı. Demo simülasyondur.</p>
+  <p>Marmara Sentinel · IBM x Kodluyoruz Yeşil Teknoloji ve Sürdürülebilirlik Hackathonu · Konu 8. Demo simülasyondur.</p>
 </div></footer>
 
 <script>
@@ -147,10 +147,10 @@ const rain=h=>h>=RAIN0&&h<=RAIN1?400*Math.sin(Math.PI*(h-RAIN0)/(RAIN1-RAIN0))**
 const illegal=h=>h>=2&&h<3.6&&((h-2)*60%20)<9?130:0;
 const INF=15;
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function sim(nabiz){const r=rng(3);let vol=0.45*V,on=false,ovf=0;const out=[];let ovStart=null,ovEnd=null;
+function sim(active){const r=rng(3);let vol=0.45*V,on=false,ovf=0;const out=[];let ovStart=null,ovEnd=null;
   for(let i=0;i<N;i++){const h=i/60;
     const qin=base(h)*(1+0.06*(r()-.5))+INF+rain(h)+illegal(h);
-    const pre=nabiz&&h>=FORE&&h<=RAIN1;
+    const pre=active&&h>=FORE&&h<=RAIN1;
     const hi=pre?0.06:0.6,lo=pre?0.03:0.2;
     if(!on&&vol>=hi*V)on=true; if(on&&vol<=lo*V)on=false;
     const v0=vol;vol+= (qin-(on?QP:0))*DT/3600; if(vol<0)vol=0;
