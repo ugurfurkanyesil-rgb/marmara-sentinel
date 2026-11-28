@@ -263,7 +263,7 @@ function report(){const s=S[mode];
 function beaches(){const bad=S[mode].ovf>0;
   document.getElementById('beaches').innerHTML=[['Kuzey Kıyı plajı',bad],['Liman yanı',bad],['Uzak koy',false]].map(([n,b])=>`<div class="beach" style="margin:6px 0"><i style="background:${b?'#e74c3c':'#2ecc71'}"></i><div><b>${n}</b><div class="small">${b?'Bugün denize girmeyin: atıksu taşması':'Denize girilebilir'}</div></div></div>`).join('')}
 function play(){cancelAnimationFrame(raf);document.getElementById('res').className='card res';const t0=performance.now(),D=14000;
-  const st=n=>{prog=Math.min(1,(n-t0)/D);frame();if(prog<1)raf=requestAnimationFrame(st);else result()};
+  const st=n=>{prog=Math.max(0,Math.min(1,(n-t0)/D));frame();if(prog<1)raf=requestAnimationFrame(st);else result()};
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){prog=1;frame();result()}else raf=requestAnimationFrame(st)}
 document.getElementById('play').addEventListener('click',play);
 for(const b of document.querySelectorAll('[data-m]'))b.addEventListener('click',()=>{mode=b.dataset.m;
