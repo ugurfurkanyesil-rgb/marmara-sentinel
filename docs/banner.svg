@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f3a50"/><stop offset="1" stop-color="#07131a"/></linearGradient></defs>
+<rect width="1200" height="300" rx="18" fill="url(#g)"/>
+<path d="M0 230 Q 75 210 150 230 T 300 230 T 450 230 T 600 230 T 750 230 T 900 230 T 1050 230 T 1200 230 V300 H0Z" fill="#0d6c84" opacity=".55"/>
+<path d="M0 255 Q 100 240 200 255 T 400 255 T 600 255 T 800 255 T 1000 255 T 1200 255 V300 H0Z" fill="#22b8c9" opacity=".35"/>
+<polyline points="760,120 820,120 840,80 865,165 890,60 915,140 935,120 1110,120" fill="none" stroke="#fb8c4c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70" y="140" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="68" font-weight="800">Marmara Sentinel</text>
+<text x="72" y="190" fill="#9fd8d9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26">Kıyı pompa istasyonlarında taşmayı ölçen ve azaltan yapay zekâ</text>
+</svg>
